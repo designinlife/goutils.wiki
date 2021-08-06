@@ -15,6 +15,8 @@ import (
 )
 
 func main() {
+    debugMode := true
+
     subp := goutils.NewSubProcessWithOption(goutils.SubProcessOption{
         Debug:   debugMode,
         Quiet:   true,
