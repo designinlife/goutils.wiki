@@ -37,7 +37,7 @@ import (
 
 func main() {
     // 通过 Server 连接 Remote 主机 ...
-    client := NewSSHClient("127.0.0.1", 0, "root", "~/.ssh/lilei", false, SSHOptionWithTunnel(&SSHTunnel{
+    client := NewSSHClient("127.0.0.1", 0, "root", "~/.ssh/id_rsa", false, SSHOptionWithTunnel(&SSHTunnel{
         Local:  &SSHTunnelEndpoint{Host: "127.0.0.1", Port: 0},
         Remote: &SSHTunnelEndpoint{Host: "10.8.0.2", Port: 22},
         Server: &SSHTunnelEndpoint{Host: "192.168.1.1", Port: 22},
@@ -67,7 +67,7 @@ import (
 
 func main() {
     // 通过 Server 连接 Remote 主机 ...
-    client := NewSSHClient("127.0.0.1", 0, "root", "~/.ssh/lilei", false, SSHOptionWithProxy("socks5://127.0.0.1:1080"))
+    client := NewSSHClient("127.0.0.1", 0, "root", "~/.ssh/id_rsa", false, SSHOptionWithProxy("socks5://127.0.0.1:1080"))
 
     defer client.Close()
 
